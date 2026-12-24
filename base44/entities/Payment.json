@@ -1,0 +1,35 @@
+{
+  "name": "Payment",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "mpesa_receipt": {
+      "type": "string"
+    },
+    "checkout_request_id": {
+      "type": "string"
+    },
+    "amount": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "completed",
+        "failed"
+      ]
+    }
+  },
+  "required": [
+    "user_id",
+    "phone",
+    "amount",
+    "status"
+  ]
+}

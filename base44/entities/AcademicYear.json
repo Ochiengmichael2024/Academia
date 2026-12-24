@@ -1,0 +1,20 @@
+{
+  "name": "AcademicYear",
+  "type": "object",
+  "properties": {
+    "course_id": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string"
+    },
+    "order": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "course_id",
+    "label",
+    "order"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "ExamPaper",
+  "type": "object",
+  "properties": {
+    "unit_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "file_url": {
+      "type": "string"
+    },
+    "year": {
+      "type": "number"
+    },
+    "is_premium": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "unit_id",
+    "title",
+    "file_url",
+    "year"
+  ]
+}

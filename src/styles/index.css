@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 4%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 4%;
+    --primary: 0 0% 0%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 95.3%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 95.3%;
+    --muted-foreground: 0 0% 42%;
+    --accent: 0 0% 95.3%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 72% 46%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 90%;
+    --input: 0 0% 88%;
+    --ring: 0 0% 9%;
+    --chart-1: 0 0% 9%;
+    --chart-2: 0 0% 32%;
+    --chart-3: 0 0% 52%;
+    --chart-4: 0 0% 70%;
+    --chart-5: 0 0% 86%;
+    --radius: 0.875rem;
+    --font-display: "Instrument Serif", "Times New Roman", serif;
+    --font-heading: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 0 0% 15%;
+    --sidebar-primary: 0 0% 9%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 0 0% 95%;
+    --sidebar-accent-foreground: 0 0% 9%;
+    --sidebar-border: 0 0% 90%;
+    --sidebar-ring: 0 0% 60%;
+  }
+
+  .dark {
+    --background: 0 0% 5.5%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 7%;
+    --secondary: 0 0% 14%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14%;
+    --muted-foreground: 0 0% 62%;
+    --accent: 0 0% 16%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 18%;
+    --input: 0 0% 22%;
+    --ring: 0 0% 80%;
+    --chart-1: 0 0% 98%;
+    --chart-2: 0 0% 76%;
+    --chart-3: 0 0% 58%;
+    --chart-4: 0 0% 40%;
+    --chart-5: 0 0% 26%;
+    --sidebar-background: 0 0% 8%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 0 0% 98%;
+    --sidebar-primary-foreground: 0 0% 9%;
+    --sidebar-accent: 0 0% 15%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 0 0% 18%;
+    --sidebar-ring: 0 0% 70%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  ::selection {
+    @apply bg-foreground text-background;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground;
+  }
+}
+
+/* Panels and sheets stop scroll chaining into the page behind them. */
+[role="dialog"],
+[role="listbox"],
+[role="menu"] {
+  overscroll-behavior: contain;
+}
+
+/* Store app only (the .native-app class is added by the root document):
+   no rubber-band overscroll, no text selection or long-press callout on controls. */
+.native-app,
+.native-app body {
+  overscroll-behavior-y: none;
+}
+
+.native-app button,
+.native-app a,
+.native-app [role="tab"],
+.native-app span.rounded-full {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Store app only: a 14px minimum for small text and 44px hit areas on small icon buttons. */
+.native-app .text-\[10\.5px\],
+.native-app .text-\[11px\],
+.native-app .text-\[11\.5px\],
+.native-app .text-\[12px\],
+.native-app .text-\[12\.5px\],
+.native-app .text-\[13px\],
+.native-app .text-\[13\.5px\] {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.native-app button.h-7,
+.native-app button.h-8,
+.native-app a.h-7,
+.native-app a.h-8 {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+}

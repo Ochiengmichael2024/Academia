@@ -1,0 +1,28 @@
+{
+  "name": "StudyListItem",
+  "type": "object",
+  "properties": {
+    "list_id": {
+      "type": "string"
+    },
+    "resource_id": {
+      "type": "string"
+    },
+    "order": {
+      "type": "number"
+    },
+    "resource_kind": {
+      "type": "string",
+      "enum": [
+        "paper",
+        "note"
+      ]
+    }
+  },
+  "required": [
+    "list_id",
+    "resource_id",
+    "order",
+    "resource_kind"
+  ]
+}
